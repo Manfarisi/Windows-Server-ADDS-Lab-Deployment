@@ -1,4 +1,4 @@
-🏗️ Enterprise Infrastructure Lab: Windows Server 2022 Deployment
+<img width="1024" height="768" alt="gp8" src="https://github.com/user-attachments/assets/a62c45e3-aa79-4a62-be9f-d515770b46fe" /><img width="1024" height="768" alt="gp2" src="https://github.com/user-attachments/assets/05bfc90e-17a5-4b05-8f60-943af94db9c4" />🏗️ Enterprise Infrastructure Lab: Windows Server 2022 Deployment
 Identity & Access Management (IAM) Implementation using Active Directory Domain Services (AD DS)
 
 Repository ini mendokumentasikan proses end-to-end pembangunan infrastruktur server lokal menggunakan Windows Server 2022. Project ini mencakup inisialisasi sistem, konfigurasi jaringan statis, hingga promosi server sebagai Domain Controller untuk domain DCLAB.local.
@@ -92,16 +92,13 @@ Proses konfigurasi aktif sedang berjalan untuk menerapkan kebijakan direktori pa
 👥 Phase 3: Identity & Access Management (User Creation)
 Setelah infrastruktur domain aktif, langkah selanjutnya adalah mengonfigurasi objek pengguna (User Objects) dan struktur organisasi (Organizational Unit) untuk manajemen akses yang terpusat.
 
-
 3.1 Accessing Active Directory Management
 <img width="1024" height="768" alt="ad1" src="https://github.com/user-attachments/assets/ad2c590e-40ec-4c58-977a-11189a093272" />
 Membuka konsol Active Directory Users and Computers melalui menu Tools di Server Manager untuk mengelola objek domain.
 
-
 3.2 Organizational Unit (OU) Creation
 <img width="1024" height="768" alt="dc2" src="https://github.com/user-attachments/assets/62f46089-b9f7-4eea-b66d-042474f394f3" />
 Membuat Organizational Unit (OU) baru bernama Staff_IT. Penggunaan OU bertujuan untuk mengelompokkan user berdasarkan departemen agar penerapan kebijakan (GPO) lebih terstruktur.
-
 
 3.3 New User Initialization
 <img width="1024" height="768" alt="dc3" src="https://github.com/user-attachments/assets/513e704a-1f5c-49c0-8bc4-75f1352196d8" />
@@ -118,3 +115,44 @@ Melakukan verifikasi akhir terhadap parameter user sebelum akun resmi dibuat dal
 3.6 Identity Management Validation
 <img width="1024" height="768" alt="dc6" src="https://github.com/user-attachments/assets/613a8d2c-7b03-4c12-b0c0-899949990a1d" />
 Validasi akhir menunjukkan user Salman telah berhasil terdaftar di dalam OU Staff_IT dan siap digunakan untuk pengujian konektivitas pada sisi client.
+
+
+🔐 Phase 4: Endpoint Security & Policy Management (GPO)
+Pada fase ini, dilakukan implementasi Group Policy Object (GPO) untuk mengatur standarisasi keamanan pada komputer client. Kebijakan ini diterapkan secara spesifik pada Organizational Unit (OU) yang telah dibuat sebelumnya.
+
+
+4.1 Accessing Group Policy Management
+<img width="1024" height="768" alt="gp1" src="https://github.com/user-attachments/assets/04f280cd-9f82-4f84-b3dc-6ee1b0fbd821" />
+Membuka konsol Group Policy Management melalui Server Manager untuk mengelola kebijakan seluruh objek di dalam domain.
+
+4.2 GPO Deployment on Specific OU
+<img width="1024" height="768" alt="gp2" src="https://github.com/user-attachments/assets/c2046e28-3a3f-48ca-baf0-3993866a9e17" />
+Memilih OU Staff_IT sebagai target penerapan kebijakan agar aturan yang dibuat hanya berdampak pada user di departemen tersebut.
+
+4.3 Creating New Group Policy Object
+<img width="1024" height="768" alt="gp3" src="https://github.com/user-attachments/assets/2798dd77-7415-4b73-983f-f1f043c0a678" />
+Membuat GPO baru dengan nama GPO_PEMBATASAN_USER. Langkah ini memisahkan kebijakan khusus dari kebijakan default domain (Default Domain Policy).
+
+4.4 Group Policy Editor Initiation
+<img width="1024" height="768" alt="gp4" src="https://github.com/user-attachments/assets/02c6656a-fa45-4751-b2d7-1cb3403ed406" />
+Masuk ke mode Group Policy Management Editor untuk melakukan konfigurasi spesifik pada sisi User Configuration.
+
+4.5 Policy Path Navigation
+<img width="1024" height="768" alt="gp5" src="https://github.com/user-attachments/assets/e421a9e1-194c-4fac-b1c8-c14507586996" />
+Melakukan navigasi ke folder Administrative Templates: Control Panel untuk menemukan kebijakan pembatasan akses sistem.
+
+4.6 Implementing Control Panel Restriction
+<img width="1024" height="768" alt="gp6" src="https://github.com/user-attachments/assets/d66c4827-9799-4333-bf33-f39a922c3a51" />
+Memilih kebijakan 'Prohibit access to Control Panel and PC settings' untuk mencegah user melakukan perubahan konfigurasi pada workstation.
+
+4.7 Enabling Policy Setting
+<img width="1024" height="768" alt="gp7" src="https://github.com/user-attachments/assets/bbf40d67-f698-41bb-be88-501febec920f" />
+Mengubah status kebijakan menjadi Enabled. Hal ini secara otomatis akan memblokir akses ke pengaturan sistem bagi seluruh user di bawah OU Staff_IT.
+
+4.8 Finalizing Configuration
+<img width="1024" height="768" alt="gp8" src="https://github.com/user-attachments/assets/360bb7bd-d8c6-4049-a590-eea5705fca7b" />
+Memastikan pengaturan telah tersimpan dengan benar pada editor sebelum didistribusikan ke seluruh jaringan.
+
+4.9 Policy Link Verification
+<img width="1024" height="768" alt="gp9" src="https://github.com/user-attachments/assets/a4cd96b2-5aff-4bca-8c7d-d566fca06e4c" />
+Verifikasi akhir pada konsol utama menunjukkan bahwa PEMBATASAN_USER telah aktif dan terhubung (linked) secara benar pada OU Staff_IT.
