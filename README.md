@@ -87,3 +87,34 @@ Pemeriksaan prasyarat menyeluruh dengan status 'Passed successfully'.
 2.9 Execution & Final Promotion
 <img width="1024" height="768" alt="insdone" src="https://github.com/user-attachments/assets/45f40cd0-4a72-498c-bc26-5404d638ac35" />
 Proses konfigurasi aktif sedang berjalan untuk menerapkan kebijakan direktori pada server DC-SVR-01.
+
+
+👥 Phase 3: Identity & Access Management (User Creation)
+Setelah infrastruktur domain aktif, langkah selanjutnya adalah mengonfigurasi objek pengguna (User Objects) dan struktur organisasi (Organizational Unit) untuk manajemen akses yang terpusat.
+
+
+3.1 Accessing Active Directory Management
+<img width="1024" height="768" alt="ad1" src="https://github.com/user-attachments/assets/ad2c590e-40ec-4c58-977a-11189a093272" />
+Membuka konsol Active Directory Users and Computers melalui menu Tools di Server Manager untuk mengelola objek domain.
+
+
+3.2 Organizational Unit (OU) Creation
+<img width="1024" height="768" alt="dc2" src="https://github.com/user-attachments/assets/62f46089-b9f7-4eea-b66d-042474f394f3" />
+Membuat Organizational Unit (OU) baru bernama Staff_IT. Penggunaan OU bertujuan untuk mengelompokkan user berdasarkan departemen agar penerapan kebijakan (GPO) lebih terstruktur.
+
+
+3.3 New User Initialization
+<img width="1024" height="768" alt="dc3" src="https://github.com/user-attachments/assets/513e704a-1f5c-49c0-8bc4-75f1352196d8" />
+Menginisiasi pembuatan user baru di dalam OU Staff_IT dengan menetapkan nama lengkap dan User Logon Name (ID: salman) yang akan digunakan untuk autentikasi client.
+
+3.4 Security & Password Policy
+<img width="1024" height="768" alt="dc4" src="https://github.com/user-attachments/assets/66949257-d972-4a92-af52-cf0bbffc2ebe" />
+Menetapkan password yang memenuhi kriteria kompleksitas. Opsi 'User must change password at next logon' diaktifkan untuk memastikan keamanan akun secara personal pada login pertama.
+
+3.5 Account Confirmation
+<img width="1024" height="768" alt="dc5" src="https://github.com/user-attachments/assets/b609b524-fedf-475e-94ea-03eab60d82a8" />
+Melakukan verifikasi akhir terhadap parameter user sebelum akun resmi dibuat dalam database Active Directory.
+
+3.6 Identity Management Validation
+<img width="1024" height="768" alt="dc6" src="https://github.com/user-attachments/assets/613a8d2c-7b03-4c12-b0c0-899949990a1d" />
+Validasi akhir menunjukkan user Salman telah berhasil terdaftar di dalam OU Staff_IT dan siap digunakan untuk pengujian konektivitas pada sisi client.
