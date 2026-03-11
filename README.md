@@ -53,4 +53,4 @@ Penentuan lokasi direktori (Paths): Menetapkan jalur penyimpanan default untuk D
 Tahap Prerequisites Check: Sistem melakukan pemindaian menyeluruh untuk memastikan semua prasyarat teknis terpenuhi dengan status 'Passed successfully'.
 
 <img width="1024" height="768" alt="insdone" src="https://github.com/user-attachments/assets/45f40cd0-4a72-498c-bc26-5404d638ac35" />
-Tahap Eksekusi: Proses konfigurasi aktif sedang berjalan untuk menerapkan seluruh kebijakan, skema, dan partisi direktori pada server DC-SVR-01.
+Layanan AD DS berhasil dikonfigurasi sepenuhnya; sistem siap melakukan restart otomatis untuk mengaktifkan peran Domain Controller.
