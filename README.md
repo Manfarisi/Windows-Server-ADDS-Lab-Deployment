@@ -1,4 +1,4 @@
-<img width="1024" height="768" alt="gp8" src="https://github.com/user-attachments/assets/a62c45e3-aa79-4a62-be9f-d515770b46fe" /><img width="1024" height="768" alt="gp2" src="https://github.com/user-attachments/assets/05bfc90e-17a5-4b05-8f60-943af94db9c4" />🏗️ Enterprise Infrastructure Lab: Windows Server 2022 Deployment
+🏗️ Enterprise Infrastructure Lab: Windows Server 2022 Deployment
 Identity & Access Management (IAM) Implementation using Active Directory Domain Services (AD DS)
 
 Repository ini mendokumentasikan proses end-to-end pembangunan infrastruktur server lokal menggunakan Windows Server 2022. Project ini mencakup inisialisasi sistem, konfigurasi jaringan statis, hingga promosi server sebagai Domain Controller untuk domain DCLAB.local.
